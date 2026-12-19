@@ -4,6 +4,16 @@ RAG Knowledge Base Tools
 
 Query company policies, FAQs, and documents via AiPRL RAG service.
 """
+import os as _runtime_secret_os
+
+def _required_runtime_secret(*names):
+    """Read deployment configuration; never accept an empty credential."""
+    for name in names:
+        value = _runtime_secret_os.environ.get(name)
+        if value:
+            return value
+    raise RuntimeError("Missing required environment variable: " + " or ".join(names))
+
 
 import os
 import httpx
@@ -13,7 +23,7 @@ from typing import Dict, Any, Optional
 RAG_AUTH_URL = os.getenv('RAG_AUTH_URL', 'https://aiprlauth-production.up.railway.app/auth/signin')
 RAG_API_URL = os.getenv('RAG_API_URL', 'https://aiprlrag-production.up.railway.app/prompt')
 RAG_AUTH_EMAIL = os.getenv('RAG_AUTH_EMAIL', 'admin@woodstock.com')
-RAG_AUTH_PASSWORD = os.getenv('RAG_AUTH_PASSWORD', 'REMOVED_CREDENTIAL_3b612c75a7b5')
+RAG_AUTH_PASSWORD = _required_runtime_secret('RAG_AUTH_PASSWORD')
 RAG_TIMEOUT = float(os.getenv('RAG_HTTP_TIMEOUT_SECONDS', '30'))
 
 # Module-level cache for RAG auth token
