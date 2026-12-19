@@ -19,6 +19,16 @@ State Keys (persisted in session.state via ADK):
 - escalation_reason: str - Why AI was paused
 - escalation_time: float - When escalation happened
 """
+import os as _runtime_secret_os
+
+def _required_runtime_secret(*names):
+    """Read deployment configuration; never accept an empty credential."""
+    for name in names:
+        value = _runtime_secret_os.environ.get(name)
+        if value:
+            return value
+    raise RuntimeError("Missing required environment variable: " + " or ".join(names))
+
 
 import os
 import hmac
@@ -45,7 +55,7 @@ _listeners = {}  # {conversation_id: [queue1, queue2, ...]}
 _global_listeners = []  # [queue1, queue2, ...]
 
 # API Key for authentication (Inbox sends this as Bearer token)
-WOODSTOCK_API_KEY = os.environ.get("WOODSTOCK_API_KEY", "REMOVED_CREDENTIAL_eed20fd05db4")
+WOODSTOCK_API_KEY = _required_runtime_secret('WOODSTOCK_API_KEY')
 
 
 # --- Auth ---
