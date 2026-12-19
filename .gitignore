@@ -21,3 +21,13 @@ frontend/.env
 .env.*
 !.env.example
 gavigans_agent/.env
+
+# Local credentials and diagnostic exports
+.env
+.env.*
+.envv*
+!.env*.example
+!.env*.sample
+!.env*.template
+logs_result*.csv
+logs_result*.json
